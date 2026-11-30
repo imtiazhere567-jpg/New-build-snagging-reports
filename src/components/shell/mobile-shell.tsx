@@ -29,8 +29,11 @@ export function MobileShell({ user, tabs, children }: { user: User; tabs: TabIte
       <div className="relative mx-auto flex min-h-dvh max-w-[440px] flex-col bg-canvas sm:min-h-[calc(100dvh-3rem)] sm:overflow-hidden sm:rounded-[28px] sm:shadow-lift sm:ring-1 sm:ring-line">
         <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b border-line/70 bg-canvas/90 px-4 backdrop-blur-md">
           <Logo />
-          <DemoControls className="ml-auto" />
-          <div className="ml-1"><AccountMenu user={user} variant="avatar" /></div>
+          {/* Pinned right in both modes; the demo buttons only exist in demo mode */}
+          <div className="ml-auto flex items-center gap-1">
+            <DemoControls />
+            <AccountMenu user={user} variant="avatar" />
+          </div>
         </header>
 
         <main className="flex-1 px-4 pt-4 pb-8">{children}</main>
