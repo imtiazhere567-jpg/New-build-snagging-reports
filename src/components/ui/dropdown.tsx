@@ -13,6 +13,8 @@ export interface DropdownOption {
   leading?: React.ReactNode;
   /** Small section heading shown above this option. */
   group?: string;
+  /** A count shown as a small pill at the end (e.g. how many items a filter has). */
+  count?: number | string;
 }
 
 /**
@@ -152,6 +154,7 @@ export function Dropdown({
         {icon && <span className={cn("shrink-0", isSet ? "text-brand-600" : "text-muted")}>{icon}</span>}
         {selected?.leading && <span className="flex shrink-0 items-center">{selected.leading}</span>}
         <span className="min-w-0 flex-1 truncate">{selected?.label}</span>
+        {selected?.count !== undefined && <span className="shrink-0 rounded-md bg-sunken px-1.5 text-[11.5px] text-muted tabular">{selected.count}</span>}
         <ChevronDown className={cn("size-4 shrink-0 transition-transform", open && "rotate-180", dark ? "text-white/50" : isSet ? "text-brand-600" : "text-faint")} />
       </button>
 
@@ -221,6 +224,7 @@ export function Dropdown({
                       <span className="block truncate">{o.label}</span>
                       {o.hint && <span className="block truncate text-[11.5px] font-normal text-muted">{o.hint}</span>}
                     </span>
+                    {o.count !== undefined && <span className="shrink-0 rounded-md bg-sunken px-1.5 text-[11.5px] font-medium text-muted tabular">{o.count}</span>}
                     <Check className={cn("size-4 shrink-0 text-brand-600", isSel ? "opacity-100" : "opacity-0")} />
                   </div>
                 </div>

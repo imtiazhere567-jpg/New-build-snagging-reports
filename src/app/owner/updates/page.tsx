@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ChipSelect } from "@/components/ui/chip-select";
 import { BellRing, CheckCircle2, Hammer, MessageSquareText, Sparkles, UserCheck } from "lucide-react";
 import { Avatar, RefTag, StatusBadge } from "@/components/ui/primitives";
 import { SnagPhoto } from "@/components/ui/snag-photo";
@@ -70,7 +71,17 @@ export default function OwnerUpdatesPage() {
         </p>
       </div>
 
-      <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 scrollbar-none" role="tablist">
+      <ChipSelect
+        label="Show"
+        className="sm:block"
+        value={filter}
+        onChange={(v) => {
+          setFilter(v as Filter);
+          setLimit(PAGE);
+        }}
+        options={FILTERS.map((f) => ({ value: f.key, label: f.label, count: mine.filter((u) => matches(u, f.key)).length }))}
+      />
+      <div className="hidden" role="tablist">
         {FILTERS.map((f) => {
           const n = mine.filter((u) => matches(u, f.key)).length;
           return (

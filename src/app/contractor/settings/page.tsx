@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ChipSelect } from "@/components/ui/chip-select";
 import {
   Bell,
   Bot,
@@ -81,7 +82,17 @@ export default function SettingsPage() {
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[210px_minmax(0,1fr)]">
         {/* Section nav */}
-        <nav className="-mx-4 overflow-x-auto px-4 scrollbar-none lg:sticky lg:top-20 lg:mx-0 lg:self-start lg:px-0" aria-label="Settings sections">
+        <ChipSelect
+          label="Section"
+          className="lg:hidden"
+          value={active}
+          onChange={(id) => {
+            setActive(id as typeof active);
+            document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }}
+          options={SECTIONS.map((s) => ({ value: s.id, label: s.label }))}
+        />
+        <nav className="hidden lg:sticky lg:top-20 lg:block lg:self-start" aria-label="Settings sections">
           <ul className="flex gap-1 lg:flex-col">
             {SECTIONS.map((s) => (
               <li key={s.id}>
@@ -103,7 +114,7 @@ export default function SettingsPage() {
         <div className="space-y-6">
           {/* ---------- Company ---------- */}
           <Section id="company" title="Company profile" description="Shown on quotes, invoices, reports and every email.">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
               <Field label="Company name" error={errors.name} className="sm:col-span-2">
                 <input value={draft.name} onChange={(e) => set("name", e.target.value)} className={input(errors.name)} />
               </Field>
@@ -124,7 +135,7 @@ export default function SettingsPage() {
               </Field>
             </div>
 
-            <div className="mt-5 grid gap-5 border-t border-line pt-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-5 border-t border-line pt-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
               <div>
                 <p className="mb-2 text-[13px] font-medium text-ink-2">Brand colour</p>
                 <div className="flex flex-wrap items-center gap-2">
@@ -168,14 +179,14 @@ export default function SettingsPage() {
 
           {/* ---------- Money ---------- */}
           <Section id="money" title="Quotes & payments" description="Defaults for every new quote and invoice. You can still change them on a single quote.">
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <div className="mb-2 flex items-baseline justify-between">
                   <p className="text-[13px] font-medium text-ink-2">Default deposit</p>
                   <p className="text-[13px] font-semibold tabular">{draft.defaultDepositPercent}%</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <div className="flex gap-1">
+                  <div className="flex flex-wrap gap-1">
                     {[0, 20, 25, 30, 50, 100].map((p) => (
                       <button
                         key={p}
@@ -342,7 +353,7 @@ export default function SettingsPage() {
               </p>
             </div>
             <p className="mt-5 mb-2 text-[13px] font-medium text-ink-2">To go live, connect</p>
-            <ul className="grid gap-2 sm:grid-cols-2">
+            <ul className="grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2">
               {[
                 ["Supabase", "Database, sign-in and photo storage"],
                 ["Claude (Anthropic API key)", "Reads each photo and writes the snag"],

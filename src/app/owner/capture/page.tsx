@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ChipSelect } from "@/components/ui/chip-select";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -200,7 +201,14 @@ export default function CapturePage() {
       {/* 1. Room */}
       <section>
         <p className="mb-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">1 · Which room?</p>
-        <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 scrollbar-none" role="radiogroup" aria-label="Room">
+        <ChipSelect
+          label="Room"
+          className="sm:block"
+          value={roomId}
+          onChange={setRoomId}
+          options={homeRooms.map((r) => ({ value: r.id, label: r.name, count: draftsInRoom(r.id) || undefined }))}
+        />
+        <div className="hidden" role="radiogroup" aria-label="Room">
           {homeRooms.map((r) => {
             const n = draftsInRoom(r.id);
             const active = r.id === roomId;

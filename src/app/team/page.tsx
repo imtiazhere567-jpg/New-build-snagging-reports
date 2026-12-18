@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChipSelect } from "@/components/ui/chip-select";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, CalendarClock, Check, ChevronRight, Hammer, Hourglass, MapPin, RotateCcw } from "lucide-react";
 import { RefTag, SeverityBadge, StatusBadge } from "@/components/ui/primitives";
@@ -77,7 +78,14 @@ export default function TeamJobs() {
       </div>
 
       {/* Filter chips */}
-      <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 scrollbar-none" role="tablist">
+      <ChipSelect
+        label="Show"
+        className="sm:block"
+        value={filter}
+        onChange={(v) => setFilter(v as Filter)}
+        options={CHIPS.map((c) => ({ value: c.key, label: c.label, count: open.filter(c.match).length }))}
+      />
+      <div className="hidden" role="tablist">
         {CHIPS.map((c) => {
           const n = open.filter(c.match).length;
           return (

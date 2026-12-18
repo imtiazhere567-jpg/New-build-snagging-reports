@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ChipSelect } from "@/components/ui/chip-select";
 import { ArrowUpDown, CalendarDays, ChevronRight, Home, MapPin, Search, UserPlus, X } from "lucide-react";
 import { InviteOwnerModal } from "@/components/contractor/invite-owner-modal";
 import { DashboardDrawer, DashboardModal, type DrawerView, type ModalView } from "@/components/contractor/dashboard-overlays";
@@ -107,7 +108,14 @@ export default function PropertiesPage() {
             ]}
           />
         </div>
-        <div className="mt-2 flex gap-1 overflow-x-auto border-t border-line px-0.5 pt-2 scrollbar-none" role="tablist" aria-label="Stage">
+        <ChipSelect
+          label="Stage"
+          className="mt-2"
+          value={stage}
+          onChange={(v) => setStage(v as typeof stage)}
+          options={STAGES.map((s) => ({ value: s, label: s, count: s === "All" ? base.length : base.filter((r) => r.stage === s).length }))}
+        />
+        <div className="mt-2 hidden gap-1 overflow-x-auto border-t border-line px-0.5 pt-2 scrollbar-none sm:flex" role="tablist" aria-label="Stage">
           {STAGES.map((s) => {
             const n = s === "All" ? base.length : base.filter((r) => r.stage === s).length;
             const active = stage === s;
@@ -143,7 +151,7 @@ export default function PropertiesPage() {
         key={`${stage}|${term}|${town}|${sort}`}
         items={list}
         pageSize={6}
-        className="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
+        className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2 xl:grid-cols-3"
         empty={
           <div className="flex flex-col items-center rounded-2xl border border-dashed border-line-strong bg-blueprint px-6 py-16 text-center">
             <span className="flex size-11 items-center justify-center rounded-xl border border-line bg-surface text-muted"><Home className="size-5" /></span>

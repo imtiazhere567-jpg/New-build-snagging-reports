@@ -148,7 +148,7 @@ function Login() {
   }
 
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="grid min-h-dvh grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <BrandPanel />
 
       <div className="flex flex-col px-5 py-5 sm:px-10">

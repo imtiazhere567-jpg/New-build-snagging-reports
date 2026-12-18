@@ -1,6 +1,7 @@
 "use client";
 
 import { isDemo } from "@/lib/config";
+import { ChipSelect } from "@/components/ui/chip-select";
 import { useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Bot, CheckCheck, Inbox, MailOpen, Pencil, Search, X } from "lucide-react";
 import { LogoMark } from "@/components/ui/logo";
@@ -129,7 +130,16 @@ export function InboxView({ recipient }: { recipient?: { email: string; name: st
             options={[{ value: "all", label: "All types" }, ...(Object.keys(TYPE_LABEL) as EmailType[]).map((k) => ({ value: k, label: TYPE_LABEL[k] }))]}
           />
         </div>
-        <div className={cn("mt-2 flex gap-1 overflow-x-auto border-t border-line px-0.5 pt-2 scrollbar-none", recipient && "hidden")} role="tablist" aria-label="Recipient">
+        {!recipient && (
+          <ChipSelect
+            label="Recipient"
+            className="mt-2"
+            value={who}
+            onChange={(v) => setWho(v as typeof who)}
+            options={WHO.map((w) => ({ value: w.key, label: w.label, count: base.filter((e) => matchWho(e, w.key)).length }))}
+          />
+        )}
+        <div className={cn("mt-2 hidden gap-1 overflow-x-auto border-t border-line px-0.5 pt-2 scrollbar-none sm:flex", recipient && "!hidden")} role="tablist" aria-label="Recipient">
           {WHO.map((w) => {
             const n = base.filter((e) => matchWho(e, w.key)).length;
             const activeTab = who === w.key;

@@ -93,7 +93,7 @@ export function AddMemberModal({ open, onClose }: { open: boolean; onClose: () =
         </>
       }
     >
-      <form id="member-form" onSubmit={submit} noValidate className="grid gap-3 sm:grid-cols-2">
+      <form id="member-form" onSubmit={submit} noValidate className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
         <label className="block sm:col-span-2">
           <span className="mb-1.5 block text-[13px] font-medium text-ink-2">Full name</span>
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Sam Fletcher" className={input(errors.name)} />

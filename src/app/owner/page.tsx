@@ -172,9 +172,9 @@ export default function OwnerHome() {
             <Eyebrow>Your snags</Eyebrow>
             <Link href="/owner/snags" className="text-[12.5px] font-medium text-brand-700">All {snags.length}</Link>
           </div>
-          <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 scrollbar-none">
-            {snags.slice(0, 8).map((s) => (
-              <div key={s.id} className="w-44 shrink-0 snap-start">
+          <div className="grid grid-cols-2 gap-3">
+            {snags.slice(0, 4).map((s) => (
+              <div key={s.id} className="min-w-0">
                 <SnagPhoto snag={s} className="aspect-[4/3]" />
                 <div className="mt-2 flex items-center gap-1.5">
                   <RefTag>{s.ref}</RefTag>

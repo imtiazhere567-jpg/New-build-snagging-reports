@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ChipSelect } from "@/components/ui/chip-select";
 import { ArrowUpDown, ChevronRight, Mail, Phone, Search, UserPlus, Users, Wrench, X } from "lucide-react";
 import { PageHeader } from "@/components/shell/contractor-shell";
 import { AddMemberModal } from "@/components/contractor/add-member-modal";
@@ -119,7 +120,14 @@ export default function TeamPage() {
             ]}
           />
         </div>
-        <div className="mt-2 flex gap-1 overflow-x-auto border-t border-line px-0.5 pt-2 scrollbar-none" role="tablist" aria-label="Workload">
+        <ChipSelect
+          label="Workload"
+          className="mt-2"
+          value={load}
+          onChange={(v) => setLoad(v as typeof load)}
+          options={LOADS.map((l) => ({ value: l.key, label: l.label, count: base.filter((r) => matchLoad(r, l.key)).length }))}
+        />
+        <div className="mt-2 hidden gap-1 overflow-x-auto border-t border-line px-0.5 pt-2 scrollbar-none sm:flex" role="tablist" aria-label="Workload">
           {LOADS.map((l) => {
             const active = load === l.key;
             const n = base.filter((r) => matchLoad(r, l.key)).length;
@@ -155,7 +163,7 @@ export default function TeamPage() {
         key={`${term}|${trade}|${load}|${sort}`}
         items={list}
         pageSize={6}
-        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+        className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 xl:grid-cols-3"
         empty={
           <div className="flex flex-col items-center rounded-2xl border border-dashed border-line-strong bg-blueprint px-6 py-16 text-center">
             <span className="flex size-11 items-center justify-center rounded-xl border border-line bg-surface text-muted"><Users className="size-5" /></span>

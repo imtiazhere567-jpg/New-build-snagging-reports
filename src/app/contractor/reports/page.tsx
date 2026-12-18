@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ChipSelect } from "@/components/ui/chip-select";
 import { ArrowUpDown, ChevronRight, FileText, Inbox, Search, Sparkles, X } from "lucide-react";
 import { PageHeader } from "@/components/shell/contractor-shell";
 import { Avatar, Card, Ring } from "@/components/ui/primitives";
@@ -94,7 +95,8 @@ export default function ReportsPage() {
 
       {/* Toolbar */}
       <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center">
-        <div className="-mx-1 flex gap-1 overflow-x-auto px-1 scrollbar-none">
+        <ChipSelect label="Status" value={tab} onChange={(v) => setTab(v as typeof tab)} options={TABS.map((t) => ({ value: t.key, label: t.label, count: counts[t.key] }))} />
+        <div className="-mx-1 hidden gap-1 overflow-x-auto px-1 scrollbar-none sm:flex">
           {TABS.map((t) => (
             <button
               key={t.key}

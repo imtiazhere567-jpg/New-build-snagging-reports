@@ -296,7 +296,7 @@ export function DashboardModal({
             </>
           }
         >
-          <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[1fr_auto]">
             <div className="flex items-center gap-3 rounded-2xl bg-canvas p-3.5 border border-line">
               <Avatar user={owner} size={42} />
               <div className="min-w-0 flex-1">

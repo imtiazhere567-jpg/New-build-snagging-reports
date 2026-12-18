@@ -119,7 +119,7 @@ export function InviteOwnerModal({ open, onClose }: { open: boolean; onClose: ()
       <form id="invite-form" onSubmit={submit} noValidate className="space-y-5">
         <fieldset>
           <legend className="mb-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">Home owner</legend>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
             <Field label="Full name" error={err("name")} className="sm:col-span-2">
               <input value={form.name} onChange={set("name")} placeholder="e.g. Sarah & James Cooper" autoComplete="off" className={input(err("name"))} />
             </Field>
@@ -134,7 +134,7 @@ export function InviteOwnerModal({ open, onClose }: { open: boolean; onClose: ()
 
         <fieldset>
           <legend className="mb-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">Property</legend>
-          <div className="grid gap-3 sm:grid-cols-6">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-6">
             <Field label="Address line 1" error={err("addressLine1")} className="sm:col-span-6">
               <input value={form.addressLine1} onChange={set("addressLine1")} placeholder="e.g. 9 Larch Avenue" className={input(err("addressLine1"))} />
             </Field>

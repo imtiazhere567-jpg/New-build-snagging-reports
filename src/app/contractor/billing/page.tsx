@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChipSelect } from "@/components/ui/chip-select";
 import { BellRing, ChartColumn, CheckCircle2, ChevronRight, CreditCard, FileText, FlaskConical, PoundSterling, Receipt, Search, Sparkles, X } from "lucide-react";
 import { PageHeader } from "@/components/shell/contractor-shell";
 import { Avatar, Button } from "@/components/ui/primitives";
@@ -153,7 +154,18 @@ export default function BillingPage() {
 
       {/* Tabs + toolbar */}
       <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center">
-        <div className="flex max-w-full overflow-x-auto rounded-xl border border-line-strong bg-surface p-0.5 scrollbar-none" role="tablist">
+        <ChipSelect
+          label="Show"
+          value={tab}
+          onChange={(v) => setTab(v as typeof tab)}
+          options={[
+            { value: "revenue", label: "Revenue" },
+            { value: "quotes", label: "Quotes", count: state.quotes.length },
+            { value: "invoices", label: "Invoices", count: state.invoices.length },
+            { value: "payments", label: "Payments", count: state.payments.length },
+          ]}
+        />
+        <div className="hidden max-w-full overflow-x-auto rounded-xl border border-line-strong bg-surface p-0.5 scrollbar-none sm:flex" role="tablist">
           {(
             [
               ["revenue", "Revenue", ChartColumn, null],
@@ -196,7 +208,22 @@ export default function BillingPage() {
 
       {/* Status chips */}
       {(tab === "quotes" || tab === "invoices") && (
-        <div className="mt-3 flex gap-1 overflow-x-auto scrollbar-none">
+        <>
+        <ChipSelect
+          label={tab === "quotes" ? "Quote status" : "Invoice status"}
+          className="mt-3"
+          value={tab === "quotes" ? quoteFilter : invFilter}
+          onChange={(v) => (tab === "quotes" ? setQuoteFilter(v as typeof quoteFilter) : setInvFilter(v as typeof invFilter))}
+          options={(tab === "quotes" ? QUOTE_FILTERS : INVOICE_FILTERS).map((fl) => ({
+            value: fl.key,
+            label: fl.label,
+            count:
+              tab === "quotes"
+                ? fl.key === "all" ? quotes.length : quotes.filter((x) => x.status === fl.key).length
+                : fl.key === "all" ? invoices.length : fl.key === "overdue" ? invoices.filter(isOverdue).length : invoices.filter((i) => i.status === fl.key).length,
+          }))}
+        />
+        <div className="mt-3 hidden gap-1 overflow-x-auto scrollbar-none sm:flex">
           {(tab === "quotes" ? QUOTE_FILTERS : INVOICE_FILTERS).map((fl) => {
             const active = tab === "quotes" ? quoteFilter === fl.key : invFilter === fl.key;
             const n =
@@ -218,6 +245,7 @@ export default function BillingPage() {
             );
           })}
         </div>
+        </>
       )}
 
       <div className="mt-4">

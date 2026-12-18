@@ -26,7 +26,7 @@ export function DemoControls({ dark, className }: { dark?: boolean; className?: 
     <div className={cn("flex items-center gap-1", className)}>
       <span
         className={cn(
-          "mr-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wider",
+          "mr-1 hidden items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wider sm:inline-flex",
           dark ? "bg-highlight/15 text-highlight" : "bg-brand-50 text-brand-700",
         )}
       >

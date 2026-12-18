@@ -340,7 +340,7 @@ function BulkAdjust({ draft, onClose, onApply }: { draft: RateRow[]; onClose: ()
         </>
       }
     >
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
         <div>
           <p className="mb-1.5 text-[13px] font-medium text-ink-2">Categories</p>
           <Dropdown

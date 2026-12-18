@@ -271,8 +271,8 @@ export default function SnagBoardPage() {
       />
 
       {/* ---------------- Quick views ---------------- */}
-      <div className="-mx-4 overflow-x-auto px-4 pb-1 scrollbar-none sm:mx-0 sm:px-0" role="tablist" aria-label="Quick views">
-        <div className="grid min-w-[760px] grid-cols-5 gap-2.5">
+      <div role="tablist" aria-label="Quick views">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
           {STAGES.map((st) => {
             const count = base.filter(st.match).length;
             const active = f.stage === st.key;
@@ -396,8 +396,8 @@ export default function SnagBoardPage() {
           <EmptyResult onClear={() => setF(DEFAULTS)} />
         ) : (
           <div className="relative mt-3">
-            <div className="-mx-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-              <div className="flex gap-3">
+            <div className="pb-4 sm:-mx-6 sm:overflow-x-auto sm:px-6 lg:-mx-8 lg:px-8">
+              <div className="flex flex-col gap-3 sm:flex-row">
                 {columns.map(({ col, items }) => {
                   const isOpen = expanded.has(col.key);
                   const shown = isOpen ? items : items.slice(0, CARD_LIMIT);
@@ -421,7 +421,7 @@ export default function SnagBoardPage() {
                         if (id) moveTo(id, col);
                       }}
                       className={cn(
-                        "flex w-[288px] shrink-0 flex-col overflow-hidden rounded-2xl border transition-colors",
+                        "flex w-full shrink-0 flex-col overflow-hidden rounded-2xl border transition-colors sm:w-[288px]",
                         over ? "border-brand-400 bg-brand-50/80 ring-2 ring-brand-500/20" : "border-line bg-[#efede6]",
                       )}
                     >

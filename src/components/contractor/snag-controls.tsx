@@ -51,7 +51,7 @@ export function SnagControls({ snag }: { snag: Snag }) {
   return (
     <div className="mt-4 rounded-2xl border border-line p-4">
       <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">Manage</p>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
         <div>
           <p className="mb-1.5 text-[12px] text-muted">Status</p>
           <Dropdown label="Status" value={snag.status} onChange={(v) => setSnagStatus([snag.id], v as SnagStatus)} options={statusOptions} menuWidth={220} />
