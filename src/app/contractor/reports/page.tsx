@@ -111,7 +111,7 @@ export default function ReportsPage() {
             </button>
           ))}
         </div>
-        <div className="flex gap-2 lg:ml-auto">
+        <div className="flex flex-col gap-2 sm:flex-row lg:ml-auto">
           <div className="relative min-w-0 flex-1 lg:w-72 lg:flex-none">
             <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-faint" />
             <input
@@ -135,7 +135,7 @@ export default function ReportsPage() {
             align="right"
             menuWidth={200}
             icon={<ArrowUpDown className="size-3.5" />}
-            className="w-[150px] shrink-0"
+            className="w-full shrink-0 sm:w-[150px]"
             options={[
               { value: "newest", label: "Newest first" },
               { value: "oldest", label: "Oldest first" },

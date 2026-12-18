@@ -493,6 +493,7 @@ export default function SnagBoardPage() {
             items={sorted}
             pageSize={10}
             className="divide-y divide-line"
+            footerClassName="mt-0 border-t border-line px-4 py-3"
             empty={<EmptyResult onClear={() => setF(DEFAULTS)} flat />}
             render={(s) => {
               const p = propertyById.get(s.propertyId);

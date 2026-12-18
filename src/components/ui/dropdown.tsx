@@ -85,7 +85,20 @@ export function Dropdown({
     if (open) listRef.current?.querySelector(`[data-i="${active}"]`)?.scrollIntoView({ block: "nearest" });
   }, [active, open]);
 
+  // Horizontal nudge so the menu never runs off either side of the screen (phones especially)
+  const [nudge, setNudge] = useState(0);
+  const [triggerW, setTriggerW] = useState(0);
   const openMenu = () => {
+    const r = triggerRef.current?.getBoundingClientRect();
+    if (r) {
+      setTriggerW(r.width);
+      const vw = window.innerWidth;
+      const width = Math.min(Math.max(menuWidth, r.width), vw - 32);
+      const left = align === "right" ? r.right - width : r.left;
+      const over = left + width - (vw - 16);
+      const under = 16 - left;
+      setNudge(over > 0 ? -over : under > 0 ? under : 0);
+    }
     setQuery("");
     setActive(Math.max(0, options.findIndex((o) => o.value === value)));
     setOpen(true);
@@ -165,7 +178,12 @@ export function Dropdown({
             align === "right" ? "right-0" : "left-0",
             placement === "top" ? "bottom-[calc(100%+8px)]" : "top-[calc(100%+6px)]",
           )}
-          style={{ width: menuWidth, maxWidth: "calc(100vw - 32px)" }}
+          style={{
+            width: Math.max(menuWidth, triggerW),
+            maxWidth: "calc(100vw - 32px)",
+            // margin (not transform) so the fade-in animation can't cancel the nudge
+            ...(nudge ? (align === "right" ? { marginRight: -nudge } : { marginLeft: nudge }) : {}),
+          }}
         >
           <p className="px-3.5 pt-3 pb-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-faint">{label}</p>
           {searchable && (

@@ -17,12 +17,15 @@ export function Paginated<T>({
   pageSize = PAGE_SIZE,
   empty,
   className,
+  footerClassName,
 }: {
   items: T[];
   render: (item: T) => React.ReactNode;
   pageSize?: number;
   empty?: React.ReactNode;
   className?: string;
+  /** Extra classes for the page bar, e.g. padding when the list sits inside a card. */
+  footerClassName?: string;
 }) {
   const [page, setPage] = useState(1);
   const pages = Math.max(1, Math.ceil(items.length / pageSize));
@@ -36,7 +39,7 @@ export function Paginated<T>({
     <div>
       <div className={className}>{slice.map(render)}</div>
       {pages > 1 && (
-        <div className="mt-4 flex items-center justify-between gap-3">
+        <div className={cn("mt-4 flex flex-col items-center gap-2.5 sm:flex-row sm:justify-between sm:gap-3", footerClassName)}>
           <p className="text-[12.5px] text-muted tabular">
             {start + 1}–{Math.min(start + pageSize, items.length)} of {items.length}
           </p>

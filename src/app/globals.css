@@ -81,6 +81,13 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Safety net: the page never scrolls sideways on a phone.
+   "clip" (unlike "hidden") doesn't create a scroll box, so sticky headers keep working. */
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background: var(--color-canvas);
   color: var(--color-ink);
