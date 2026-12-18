@@ -47,6 +47,39 @@ export default function RateCardPage() {
   const setPrice = (c: Category, s: Severity, v: number) =>
     setDraft((d) => d.map((r) => (r.category === c ? { ...r, prices: { ...r.prices, [s]: Math.max(0, Math.round(v)) } } : r)));
 
+  /** One price box. `wide` fills its column (phone cards); otherwise a fixed width (table). */
+  const priceField = (r: RateRow, s: Severity, wide = false) => {
+    const v = r.prices[s];
+    const isUnsaved = v !== savedPrice(r.category, s);
+    const isCustom = v !== defaultPrice(r.category, s);
+    return (
+      <div className={wide ? "relative w-full" : "relative ml-auto w-[96px]"}>
+        <span className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-[12.5px] text-muted">£</span>
+        <input
+          type="number"
+          min={0}
+          step={5}
+          value={v}
+          onChange={(e) => setPrice(r.category, s, Number(e.target.value))}
+          aria-label={`${r.category}, ${SEVERITY_META[s].label} price`}
+          title={isCustom ? `Default is ${formatGBP(defaultPrice(r.category, s))}` : "Default price"}
+          className={cn(
+            "h-9 w-full rounded-lg border bg-surface pr-6 pl-6 text-right text-[13.5px] font-medium tabular outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15",
+            isUnsaved ? "border-brand-400 bg-brand-50/60" : "border-line-strong",
+          )}
+        />
+        {(isUnsaved || isCustom) && (
+          <span
+            className={cn(
+              "pointer-events-none absolute top-1/2 right-2 size-1.5 -translate-y-1/2 rounded-full",
+              isUnsaved ? "bg-brand-500" : "border border-faint",
+            )}
+          />
+        )}
+      </div>
+    );
+  };
+
   const save = () => {
     saveRateCard(draft);
     toast({ title: "Rate card saved", body: `${unsaved} ${unsaved === 1 ? "price" : "prices"} updated. New quotes will use these prices.` });
@@ -82,7 +115,7 @@ export default function RateCardPage() {
         {/* ---------- Price table ---------- */}
         <Card className="overflow-hidden">
           <div className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-3">
-            <div className="relative min-w-[200px] flex-1">
+            <div className="relative w-full min-w-0 sm:w-auto sm:min-w-[200px] sm:flex-1">
               <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-faint" />
               <input
                 value={q}
@@ -103,7 +136,26 @@ export default function RateCardPage() {
             </p>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Phones: one card per category with a 2 x 2 grid of prices (no sideways scrolling) */}
+          <ul className="divide-y divide-line md:hidden">
+            {rows.length === 0 && <li className="px-4 py-12 text-center text-[13px] text-muted">No category matches “{q}”.</li>}
+            {rows.map((r) => (
+              <li key={r.category} className="px-4 py-3.5">
+                <p className="text-[14px] font-medium">{r.category}</p>
+                <p className="text-[11.5px] text-faint">{usage.get(r.category) ? `${usage.get(r.category)} snags so far` : "Not used yet"}</p>
+                <div className="mt-3 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-3 gap-y-2.5">
+                  {SEVERITIES.map((sev) => (
+                    <label key={sev} className="block min-w-0">
+                      <span className="mb-1 inline-flex"><SeverityBadge severity={sev} /></span>
+                      {priceField(r, sev, true)}
+                    </label>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full min-w-[640px] text-[13px]">
               <thead>
                 <tr className="border-b border-line bg-canvas">
@@ -127,39 +179,11 @@ export default function RateCardPage() {
                       <p className="font-medium">{r.category}</p>
                       <p className="text-[11.5px] text-faint">{usage.get(r.category) ? `${usage.get(r.category)} snags so far` : "Not used yet"}</p>
                     </td>
-                    {SEVERITIES.map((s) => {
-                      const v = r.prices[s];
-                      const isUnsaved = v !== savedPrice(r.category, s);
-                      const isCustom = v !== defaultPrice(r.category, s);
-                      return (
-                        <td key={s} className="px-2 py-2 text-right">
-                          <div className="relative ml-auto w-[96px]">
-                            <span className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-[12.5px] text-muted">£</span>
-                            <input
-                              type="number"
-                              min={0}
-                              step={5}
-                              value={v}
-                              onChange={(e) => setPrice(r.category, s, Number(e.target.value))}
-                              aria-label={`${r.category}, ${SEVERITY_META[s].label} price`}
-                              title={isCustom ? `Default is ${formatGBP(defaultPrice(r.category, s))}` : "Default price"}
-                              className={cn(
-                                "h-9 w-full rounded-lg border bg-surface pr-6 pl-6 text-right text-[13.5px] font-medium tabular outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15",
-                                isUnsaved ? "border-brand-400 bg-brand-50/60" : "border-line-strong",
-                              )}
-                            />
-                            {(isUnsaved || isCustom) && (
-                              <span
-                                className={cn(
-                                  "pointer-events-none absolute top-1/2 right-2 size-1.5 -translate-y-1/2 rounded-full",
-                                  isUnsaved ? "bg-brand-500" : "border border-faint",
-                                )}
-                              />
-                            )}
-                          </div>
-                        </td>
-                      );
-                    })}
+                    {SEVERITIES.map((s) => (
+                      <td key={s} className="px-2 py-2 text-right">
+                        {priceField(r, s)}
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>

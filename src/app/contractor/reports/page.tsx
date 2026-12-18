@@ -159,7 +159,7 @@ export default function ReportsPage() {
         key={`${tab}|${term}|${sort}`}
         items={filtered}
         pageSize={6}
-        className="space-y-2.5 lg:space-y-2"
+        className="mt-4 space-y-2.5 lg:mt-0 lg:space-y-2"
         empty={
           <div className="mt-4 flex flex-col items-center rounded-2xl border border-dashed border-line-strong bg-blueprint px-6 py-16 text-center">
             <span className="flex size-11 items-center justify-center rounded-xl border border-line bg-surface text-muted"><Inbox className="size-5" /></span>
